@@ -32,6 +32,11 @@ const iend = Buffer.from([0, 0, 0, 0, 0x49, 0x45, 0x4e, 0x44, 0xae, 0x42, 0x60, 
 if (!data.subarray(data.length - 12).equals(iend)) {
   throw new Error('entry.png does not end with IEND');
 }
+// The first chunk after the signature must be IHDR, so a truncated or
+// mislabelled file cannot pass as a whole PNG.
+if (data.subarray(12, 16).toString('latin1') !== 'IHDR') {
+  throw new Error('entry.png has no IHDR chunk');
+}
 
 const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
 const dest = join(outDir, 'entry.png');

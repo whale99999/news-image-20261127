@@ -57,6 +57,7 @@ mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
 ```
 
 `main.ts` (Node 22, standard library only) validates `entry.png` against
-the gate — a whole PNG, at most 1 MiB and 1024×1024, ending with IEND —
-and copies it unchanged to `$MAKEFUN_OUTPUT_DIR/entry.png`
-(default `/output`). Two runs write identical bytes.
+the gate — a whole PNG, at most 1 MiB and 1024×1024, ending with IEND,
+with an IHDR first chunk — and copies it unchanged to
+`$MAKEFUN_OUTPUT_DIR/entry.png` (default `/output`). Two runs write
+identical bytes (130,381 bytes, sha256 `f2294130…`).
